@@ -21,8 +21,12 @@ module.exports = async (req, res) => {
   if (typeof body === "string") { try { body = JSON.parse(body); } catch { body = {}; } }
   body = body || {};
 
-  // Honeypot: real visitors never fill the hidden "company" field; bots do.
-  if (clean(body.company, 200)) return res.status(200).json({ ok: true });
+  // Honeypot: "hp_x7" is a display:none field that people and browser autofill never fill; naive bots do.
+  // (It was once named "company", which Chrome autofill filled in, so real messages were dropped.)
+  if (clean(body.hp_x7, 200)) {
+    console.warn("Honeypot tripped, message dropped", { email: clean(body.email, 200) });
+    return res.status(200).json({ ok: true });
+  }
 
   const name = clean(body.name, 100);
   const email = clean(body.email, 200);

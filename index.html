@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Cutive+Mono&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23063ec2'/%3E%3Ccircle cx='32' cy='32' r='13' fill='%23fc4109'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="is-loading" data-hud="dark">
@@ -246,7 +247,7 @@
           <label class="fld"><input id="f-name" name="name" required autocomplete="name" placeholder=" " /><span>your name</span></label>
           <label class="fld"><input id="f-email" name="email" type="email" required autocomplete="email" placeholder=" " /><span>your email</span></label>
         </div>
-        <label class="cform__hp" aria-hidden="true">Company <input name="company" tabindex="-1" autocomplete="off" /></label>
+        <div class="cform__hp" hidden aria-hidden="true"><input name="hp_x7" tabindex="-1" autocomplete="off" /></div>
         <label class="fld fld--area"><textarea id="f-msg" name="message" rows="4" required placeholder=" "></textarea><span>what's on your mind?</span></label>
         <div class="cform__foot">
           <button class="cform__send" type="submit">send message <i>→</i></button>
