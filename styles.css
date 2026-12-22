@@ -567,6 +567,10 @@ body.flow .edu-list { width: auto; }
 .cform__send i { font-style: normal; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); transition: transform .3s; }
 .cform__send:hover { background: var(--ink); }
 .cform__send:hover i { background: var(--accent); transform: translateX(4px); }
+.cform__hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.cform__send:disabled { opacity: .6; cursor: progress; }
+.cform.is-sent .cform__status { color: #1f8a50; }
+.cform.is-err .cform__status { color: var(--tomato); }
 .cform__status { font-size: 12px; color: #6b655c; letter-spacing: .04em; flex: 1; min-width: 12em; }
 @media (max-height: 760px) { .cform { gap: 10px; padding: 20px 24px; } .cform__topics span { height: 32px; font-size: 13px; } .cform__topics legend { margin-bottom: 6px; } .fld textarea { height: 84px; } .cform__send { height: 46px; } }
 

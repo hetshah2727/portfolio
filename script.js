@@ -660,10 +660,28 @@ $("#contactForm").addEventListener("submit", (e) => {
   const bad = $$("input[required], textarea[required]", e.target).filter((el) => !el.checkValidity());
   $$(".fld", e.target).forEach((l) => l.classList.toggle("is-bad", bad.includes(l.firstElementChild)));
   if (bad.length) { st.textContent = "> fill in your name, a valid email and a message"; bad[0].focus(); return; }
-  const subject = `${f.get("topic")} · from ${f.get("name")}`;
-  const text = `${f.get("message")}\n\n— ${f.get("name")} (${f.get("email")})`;
-  location.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
-  st.textContent = "> opening your email app. If nothing happens, write to " + CONFIG.email;
+  const form = e.target, btn = $(".cform__send", form);
+  if (form.dataset.busy) return;
+  form.dataset.busy = "1"; btn.disabled = true; form.classList.remove("is-sent", "is-err");
+  st.textContent = "> sending…";
+  fetch("/api/contact", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(Object.fromEntries(f.entries())),
+  })
+    .then(async (r) => ({ ok: r.ok, data: await r.json().catch(() => ({})) }))
+    .then(({ ok, data }) => {
+      if (!ok || !data.ok) throw new Error(data.error || "failed");
+      form.classList.add("is-sent");
+      st.textContent = `> sent. Thanks ${String(f.get("name")).split(" ")[0]}, I'll reply to ${f.get("email")} soon.`;
+      $$("input:not([type=radio]), textarea", form).forEach((el) => { el.value = ""; });
+    })
+    .catch((err) => {
+      form.classList.add("is-err");
+      const why = /fetch|json|unexpected|^failed$|network/i.test(err.message) ? "network error" : err.message.replace(/\.$/, "");
+      st.textContent = `> couldn't send: ${why}. Try again in a moment.`;
+    })
+    .finally(() => { delete form.dataset.busy; btn.disabled = false; });
 });
 
 /* ---------------- flow mode (phones / short screens) ---------------- */

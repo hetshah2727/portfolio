@@ -246,10 +246,11 @@
           <label class="fld"><input id="f-name" name="name" required autocomplete="name" placeholder=" " /><span>your name</span></label>
           <label class="fld"><input id="f-email" name="email" type="email" required autocomplete="email" placeholder=" " /><span>your email</span></label>
         </div>
+        <label class="cform__hp" aria-hidden="true">Company <input name="company" tabindex="-1" autocomplete="off" /></label>
         <label class="fld fld--area"><textarea id="f-msg" name="message" rows="4" required placeholder=" "></textarea><span>what's on your mind?</span></label>
         <div class="cform__foot">
           <button class="cform__send" type="submit">send message <i>→</i></button>
-          <p class="cform__status mono" id="formStatus" role="status">opens in your email app, nothing is stored here</p>
+          <p class="cform__status mono" id="formStatus" role="status">goes straight to my inbox</p>
         </div>
       </form>
 
